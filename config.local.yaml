@@ -50,13 +50,13 @@ models:
   - {id: llama3-8b,  family: llama3, ladder: comparator, params_b: 8.03, backend: ollama, model: "llama3:8b", precision: Q4_K_M}
 # no point on running 3-8b since its alone
   - {id: llama2-7b,  family: llama2, ladder: comparator, params_b: 6.74, backend: ollama, model: "llama2:7b", precision: Q4_K_M}
-  - {id: llama2-13b,  family: llama2, ladder: comparator, params_b: 6.74, backend: ollama, model: "llama2:13b", precision: Q4_K_M}
+  - {id: llama2-13b,  family: llama2, ladder: comparator, params_b: 13.0, backend: ollama, model: "llama2:13b", precision: Q4_K_M}
   - {id: codellama-13b,  family: codellama, ladder: comparator, params_b: 13.0, backend: ollama, model: "codellama:13b", precision: Q4_K_M}
   - {id: codellama-7b,  family: codellama, ladder: comparator, params_b: 6.74, backend: ollama, model: "codellama:7b", precision: Q4_K_M}
   - {id: gemma3-270m,    family: gemma3,  ladder: comparator, params_b: 0.27, backend: ollama, model: "gemma3:270m",  precision: Q4_K_M, system_in_user: true} 
   - {id: gemma3-1b,    family: gemma3,  ladder: comparator, params_b: 1.0, backend: ollama, model: "gemma3:1b",  precision: Q4_K_M, system_in_user: true}
-  - {id: gemma3-4b,    family: gemma3,  ladder: comparator, params_b: 1.0, backend: ollama, model: "gemma3:4b",  precision: Q4_K_M, system_in_user: true}
-  - {id: gemma3-12b,    family: gemma3,  ladder: comparator, params_b: 1.0, backend: ollama, model: "gemma3:12b",  precision: Q4_K_M, system_in_user: true}
+  - {id: gemma3-4b,    family: gemma3,  ladder: comparator, params_b: 4.3, backend: ollama, model: "gemma3:4b",  precision: Q4_K_M, system_in_user: true}
+  - {id: gemma3-12b,    family: gemma3,  ladder: comparator, params_b: 12.2, backend: ollama, model: "gemma3:12b",  precision: Q4_K_M, system_in_user: true}
   - {id: phi3-medium,    family: phi3,    ladder: comparator, params_b: 14.0, backend: ollama, model: "phi3:14b",  precision: Q4_K_M}
   # does it make sense to run phi3-14b ( since no other parameter for phi3) and phi4-mini on the same ladder? They are not in the same family, but they are close in size. The paper's ladder is based on size, not family.
  
@@ -85,3 +85,28 @@ analysis:
   fit_bootstrap_resamples: 1000
   alpha: 0.05
   mid_model: qwen2.5-3b
+  # Paper figures: models left out (91% format failures) and models labelled (the ones the text discusses).
+  figure_exclude: [gemma3-270m]
+  label_models: [qwen2.5-0.5b, qwen2.5-1.5b, qwen2.5-3b, qwen2.5-7b, qwen2.5-14b, gemma3-4b, gemma2-9b,
+                 phi4-mini, phi4-14b, phi3-medium, llama2-13b, codellama-13b, mistral-7b, llama3-8b, mistral3-nemo-24b]
+  # Size-inversion pairs (Sec. III-F), [smaller, larger]. Pre-specified; keep the pairs that favour size too.
+  pairs:
+    - [qwen2.5-3b, llama2-13b]
+    - [qwen2.5-3b, codellama-13b]
+    - [qwen2.5-3b, mistral-7b]
+    - [qwen2.5-3b, llama3-8b]
+    - [qwen2.5-3b, gemma2-9b]
+    - [qwen2.5-3b, phi3-medium]
+    - [gemma3-4b, gemma2-9b]
+    - [gemma3-4b, phi3-medium]
+    - [phi4-mini, llama2-13b]
+    - [qwen2.5-14b, mistral3-nemo-24b]
+    - [phi4-14b, mistral3-nemo-24b]
+    - [llama2-7b, llama2-13b]
+    - [codellama-7b, codellama-13b]
+    - [gemma3-4b, gemma3-12b]
+    - [phi3-mini, phi3-medium]
+    - [phi4-mini, phi4-14b]
+    - [llama3.2-3b, llama3.1-8b]
+    - [gemma2-2b, gemma2-9b]
+    - [qwen2.5-coder-7b, qwen2.5-coder-14b]

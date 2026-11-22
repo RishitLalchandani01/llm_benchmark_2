@@ -111,9 +111,11 @@ def cmd_analyze(cfg, args):
     sim = pd.read_csv(sim_path) if os.path.exists(sim_path) else None
     a = cfg.analysis
     res = analyze(_scores(cfg), _models(cfg, args.models), sim, n_boot=a["bootstrap_resamples"],
-                  alpha=a["alpha"], fit_boot=a.get("fit_bootstrap_resamples", 1000), seed=cfg.seed)
+                  alpha=a["alpha"], fit_boot=a.get("fit_bootstrap_resamples", 1000), seed=cfg.seed,
+                  size_pairs=[tuple(p) for p in a.get("pairs", [])])
     out = os.path.join(cfg.run_dir, "analysis")
-    write_report(res, headline(res, cfg.models, a.get("mid_model")), out)
+    write_report(res, headline(res, cfg.models, a.get("mid_model")), out,
+                 label_models=a.get("label_models"), figure_exclude=a.get("figure_exclude", ()))
     print(open(os.path.join(out, "summary.md")).read())
 
 

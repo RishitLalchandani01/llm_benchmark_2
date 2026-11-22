@@ -46,12 +46,15 @@ def _plain_log_ticks(axis, lo, hi, suffix=""):
     axis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{v:g}{suffix}"))
 
 
-def _size_axis(ax, params_b):
-    """Shared model-size x axis: log scale, padded limits, ticks like 0.5B, 1B, 2B ... 15B."""
+def _size_axis(ax, params_b, ticks=None):
+    """Shared model-size x axis: log scale, padded limits, ticks like 0.5B, 1B, 2B ... 15B
+    (or only `ticks`, for narrow panels)."""
     lo, hi = min(params_b) / 1.3, max(params_b) * 1.3
     ax.set_xscale("log")
     ax.set_xlim(lo, hi)
     _plain_log_ticks(ax.xaxis, lo, hi, suffix="B")
+    if ticks:
+        ax.xaxis.set_major_locator(mticker.FixedLocator([t for t in ticks if lo <= t <= hi]))
     ax.tick_params(axis="x", labelbottom=True)
     ax.set_xlabel(SIZE_AXIS_LABEL)
 
@@ -60,11 +63,16 @@ def _point_label(r, value_text):
     return f"{r.model_id}\n{r.params_b:g}B · {value_text}"
 
 
-def _legend_handles(ladders, connected=False, fit_styles=False):
+PAPER_LABEL = {"primary": "Qwen2.5 ladder", "secondary": "Llama 3.1 8B", "comparator": "other families"}
+NARROW_TICKS = [0.5, 1, 3, 10, 30]
+
+
+def _legend_handles(ladders, connected=False, fit_styles=False, names=None):
     """Line2D proxies for a single figure-level legend."""
+    names = names or LADDER_LABEL
     h = [Line2D([], [], color=LADDER_COLOR[l], marker=LADDER_MARKER[l], markeredgecolor="white",
                 markeredgewidth=0.8, markersize=7, ls="-" if connected and l != "comparator" else "none",
-                label=LADDER_LABEL[l]) for l in ("primary", "secondary", "comparator") if l in ladders]
+                label=names[l]) for l in ("primary", "secondary", "comparator") if l in ladders]
     if fit_styles:
         h += [Line2D([], [], color=INK2, lw=1.5, label="saturating power-law fit"),
               Line2D([], [], color=INK2, lw=1, ls=(0, (3, 2)), label="log-linear fit"),
@@ -147,7 +155,8 @@ HIT_LABEL, HIT_MARKER, HIT_LINE, HIT_LEADER_LINE, HIT_OUTSIDE = 20, 10, 3, 1, 10
 COST_PER_RING, COST_LEADER = 0.5, 1
 
 
-def _place_labels(ax, points, fontsize=7, rings=(7, 13, 20, 30, 42, 56, 72, 90), leader_after=12, pad=2):
+def _place_labels(ax, points, fontsize=7, rings=(7, 13, 20, 30, 42, 56, 72, 90), leader_after=12, pad=2,
+                  obstacles=(), line_cost=HIT_LINE, marker_cost=HIT_MARKER):
     """Label every point without overlaps. Call after the axis limits and the figure layout are final.
 
     points: list of (x, y, text, color) in data coordinates. For each point, candidate positions are tried
@@ -168,6 +177,9 @@ def _place_labels(ax, points, fontsize=7, rings=(7, 13, 20, 30, 42, 56, 72, 90),
     disp = ax.transData.transform([(x, y) for x, y, _, _ in points])
     mr = (plt.rcParams["lines.markersize"] / 2 + 1.5) * px  # marker half-size incl. white edge
     markers = [(dx - mr, dy - mr, dx + mr, dy + mr) for dx, dy in disp]
+    # unlabelled points the labels must also avoid (data coordinates)
+    extra = [(dx - mr, dy - mr, dx + mr, dy + mr) for dx, dy in
+             (ax.transData.transform(list(obstacles)) if len(obstacles) else [])]
     labels, leaders = [], np.empty((0, 4))                  # placed label boxes and leader segments
 
     # right, left, above, below, diagonals, then in-between angles (give slanted leaders in crowded spots)
@@ -177,7 +189,7 @@ def _place_labels(ax, points, fontsize=7, rings=(7, 13, 20, 30, 42, 56, 72, 90),
     for i in order:
         x, y, text, color = points[i]
         cx, cy = disp[i]
-        others = [m for k, m in enumerate(markers) if k != i]
+        others = [m for k, m in enumerate(markers) if k != i] + extra
         # the point's own error bar: a vertical segment group through the dot
         own_bar = set(seg_ids[(np.abs(segs[:, 0] - cx) < 0.5) & (np.abs(segs[:, 2] - cx) < 0.5)
                               & (np.minimum(segs[:, 1], segs[:, 3]) <= cy)
@@ -197,9 +209,9 @@ def _place_labels(ax, points, fontsize=7, rings=(7, 13, 20, 30, 42, 56, 72, 90),
                 inside = r[0] >= inner[0] and r[1] >= inner[1] and r[2] <= inner[2] and r[3] <= inner[3]
                 crossed = set(np.unique(seg_ids[_segments_hitting(segs, r)]).tolist())
                 score = (COST_PER_RING * ri
-                         + HIT_LINE * len(crossed - own_bar) + HIT_MARKER * len(crossed & own_bar)
+                         + line_cost * len(crossed - own_bar) + HIT_MARKER * len(crossed & own_bar)
                          + HIT_LABEL * int(_segments_hitting(leaders, r).sum())
-                         + HIT_MARKER * _rects_hitting(others, r)
+                         + marker_cost * _rects_hitting(others, r)
                          + HIT_LABEL * _rects_hitting(labels, r)
                          + (0 if inside else HIT_OUTSIDE))
                 if leader:
@@ -236,8 +248,9 @@ def _reserve_top(fig, inches):
 
 # ---------- accuracy vs size ----------
 
-def _scaling_axis(ax, mm, fits, subset):
-    """Draw one accuracy-vs-size panel. Returns the label specs for _place_labels."""
+def _scaling_axis(ax, mm, fits, subset, label_ids=None, ticks=None):
+    """Draw one accuracy-vs-size panel. Returns the label specs for _place_labels
+    (all points, or only those in label_ids when given)."""
     d = mm[mm.subset == subset]
     labels = []
     for lad in ("primary", "secondary", "comparator"):
@@ -257,8 +270,8 @@ def _scaling_axis(ax, mm, fits, subset):
                 ax.plot(xs, 100 * saturating(xs, f.sat_A_max, f.sat_c, f.sat_alpha), color=col, lw=1.5, zorder=2)
             ax.plot(xs, 100 * loglinear(xs, f.loglin_a, f.loglin_b), color=col, lw=1, ls=(0, (3, 2)), zorder=2)
         labels += [(r.params_b, 100 * r.accuracy, _point_label(r, f"{100 * r.accuracy:.1f}%"), col)
-                   for _, r in p.iterrows()]
-    _size_axis(ax, d.params_b)
+                   for _, r in p.iterrows() if label_ids is None or r.model_id in label_ids]
+    _size_axis(ax, d.params_b, ticks)
     ax.set_ylabel("Accuracy (%)")
     return labels
 
@@ -378,6 +391,141 @@ def fig_efficiency(mm, out):
     plt.close(fig)
 
 
+# ---------- paper figures (IEEE column widths: 3.5 in single, 7.16 in double) ----------
+
+def paper_fig_scaling(mm, fits, out, label_ids):
+    """Accuracy vs size, all domains, double-column width, labels only on the models the text discusses."""
+    fig, ax = plt.subplots(figsize=(7.16, 4.2))
+    labels = _scaling_axis(ax, mm, fits, "all", label_ids)
+    y0, y1 = ax.get_ylim()
+    ax.set_ylim(max(y0, -5), y1 + 0.06 * (y1 - y0))
+    fig.legend(handles=_legend_handles(set(mm[mm.subset == "all"].ladder), fit_styles=True, names=PAPER_LABEL),
+               loc="upper center", ncol=6, fontsize=6.5, bbox_to_anchor=(0.5, 0.995), columnspacing=1.2,
+               handletextpad=0.4)
+    _reserve_top(fig, 0.3)
+    a = mm[mm.subset == "all"]
+    _place_labels(ax, labels, fontsize=6.5, leader_after=5,
+                  obstacles=list(zip(a.params_b, 100 * a.accuracy)))
+    fig.savefig(os.path.join(out, "paper_fig_scaling.png"))
+    plt.close(fig)
+
+
+def paper_fig_domains(mm, fits, out, domains=("MATH", "FACT", "CODE")):
+    """Three domain panels side by side, double-column width; only the primary ladder is labelled."""
+    subsets = [f"domain={d}" for d in domains if f"domain={d}" in set(mm.subset)]
+    if not subsets:
+        return
+    prim = set(mm[mm.ladder == "primary"].model_id)
+    fig, axes = plt.subplots(1, len(subsets), figsize=(7.16, 2.9), sharey=True, squeeze=False)
+    panels = []
+    for k, (ax, s) in enumerate(zip(axes.flat, subsets)):
+        labels = _scaling_axis(ax, mm, fits, s, prim, NARROW_TICKS)
+        ax.set_ylim(-8, 108)
+        ax.set_title(DOMAIN_NAMES[s.split("=")[1]], fontsize=8, loc="left", fontweight="bold")
+        ax.set_xlabel("Parameters (B, log scale)", fontsize=7)
+        if k:
+            ax.set_ylabel("")
+        panels.append((ax, labels))
+    fig.legend(handles=_legend_handles(set(mm.ladder), fit_styles=True, names=PAPER_LABEL), loc="upper center",
+               ncol=6, fontsize=6.5, bbox_to_anchor=(0.5, 0.995))
+    _reserve_top(fig, 0.28)
+    for ax, labels in panels:
+        _place_labels(ax, [(x, y, t.split("\n")[0].replace("qwen2.5-", "") + f"\n{y:.0f}%", c)
+                           for x, y, t, c in labels], fontsize=5.5, rings=(4, 8, 13, 20, 28))
+    fig.savefig(os.path.join(out, "paper_fig_domains.png"))
+    plt.close(fig)
+
+
+COMPUTE_LABELS = {"phi4-mini", "gemma3-4b", "llama2-13b", "mistral3-nemo-24b"}
+COMPUTE_PRIMARY_LABELS = {"qwen2.5-0.5b", "qwen2.5-3b", "qwen2.5-14b"}
+
+
+def paper_fig_compute(mm, out, label_ids):
+    """Cost-normalized utility (Eq. 5) vs size, single-column width. Labels only the models in
+    COMPUTE_PRIMARY_LABELS and COMPUTE_LABELS (and in label_ids), so the crowded 7-15B region stays readable."""
+    d = mm[mm.subset == "all"]
+    label_ids = (COMPUTE_PRIMARY_LABELS | COMPUTE_LABELS) & set(label_ids)
+    fig, ax = plt.subplots(figsize=(3.5, 3.3))
+    labels = []
+    for lad in ("primary", "secondary", "comparator"):
+        p = d[d.ladder == lad].sort_values("params_b")
+        if p.empty:
+            continue
+        ax.plot(p.params_b, p.U_points_per_tflop, marker=LADDER_MARKER[lad], ls="-" if lad == "primary" else "none",
+                color=LADDER_COLOR[lad], markeredgecolor="white", markeredgewidth=0.8, markersize=4.5, zorder=3)
+        labels += [(r.params_b, r.U_points_per_tflop, f"{r.model_id}\n{r.U_points_per_tflop:.1f}", LADDER_COLOR[lad])
+                   for _, r in p.iterrows() if r.model_id in label_ids]
+    _size_axis(ax, d.params_b, NARROW_TICKS)
+    ax.set_xlabel("Parameters (B, log scale)", fontsize=7)
+    ax.set_yscale("log")
+    v = d.U_points_per_tflop.dropna()
+    lo, hi = v.min() / 1.5, v.max() * 1.8
+    ax.set_ylim(lo, hi)
+    _plain_log_ticks(ax.yaxis, lo, hi)
+    ax.set_ylabel("Accuracy points per TFLOP (log)", fontsize=7)
+    fig.legend(handles=_legend_handles(set(d.ladder), connected=True, names=PAPER_LABEL), loc="upper center",
+               ncol=3, fontsize=6,
+               bbox_to_anchor=(0.5, 0.995))
+    _reserve_top(fig, 0.22)
+    _place_labels(ax, labels, fontsize=5.5, rings=(4, 8, 13, 20, 28, 38, 50), leader_after=5,
+                  obstacles=list(zip(d.params_b, d.U_points_per_tflop)), line_cost=12,
+                  marker_cost=30)
+    fig.savefig(os.path.join(out, "paper_fig_compute.png"))
+    plt.close(fig)
+
+
+PAIR_GROUPS = (("Larger model worse", lambda r: r.significant and r.diff_points < 0),
+               ("No significant difference", lambda r: not r.significant),
+               ("Larger model better", lambda r: r.significant and r.diff_points > 0))
+
+
+def paper_fig_pairs(pairs, out):
+    """Dumbbell chart of the size-inversion pairs: open marker = smaller model, filled = larger model;
+    pairs grouped by the Holm-corrected outcome; the paired difference and its 95% CI printed on the right."""
+    if pairs is None or pairs.empty:
+        return
+    rows = []  # (group title | None, row)
+    for title, test in PAIR_GROUPS:
+        g = pairs[pairs.apply(test, axis=1)].sort_values("diff_points")
+        if len(g):
+            rows.append((title, None))
+            rows += [(None, r) for _, r in g.iterrows()]
+    n = len(rows)
+    fig, ax = plt.subplots(figsize=(7.16, 0.22 * n + 0.7))
+    ys = np.arange(n)[::-1]
+    for y, (title, r) in zip(ys, rows):
+        if r is None:
+            ax.text(-0.01, y, title, transform=ax.get_yaxis_transform(), ha="right", va="center",
+                    fontsize=7, fontweight="bold", color=INK)
+            continue
+        a, b = 100 * r.acc_smaller, 100 * r.acc_larger
+        strong = bool(r.significant)
+        lc = INK if strong else "#a3a29e"
+        ax.plot([a, b], [y, y], color=lc, lw=1.5, zorder=2, solid_capstyle="butt")
+        ax.plot(a, y, "o", ms=5.5, mfc="white", mec=lc, mew=1.3, zorder=3)
+        ax.plot(b, y, "o", ms=5.5, mfc=lc, mec="white", mew=0.8, zorder=3)
+        ax.text(-0.01, y, f"{r.smaller} ({r.params_smaller:g}B)  vs  {r.larger} ({r.params_larger:g}B)",
+                transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=6.5, color=INK2)
+        ax.text(1.01, y, f"{r.diff_points:+.1f} [{r.diff_lo:+.1f}, {r.diff_hi:+.1f}]".replace("-", "\u2212"),
+                transform=ax.get_yaxis_transform(), ha="left", va="center", fontsize=6.5,
+                color=INK if strong else INK2, fontweight="bold" if strong else "normal")
+    ax.set_ylim(-0.7, n - 0.3)
+    ax.set_yticks([])
+    ax.spines["left"].set_visible(False)
+    ax.grid(axis="y", visible=False)
+    ax.set_xlim(0, 100)
+    ax.set_xlabel("Accuracy (%)", fontsize=7)
+    ax.text(1.01, 1.0, "Larger − smaller,\npoints [95% CI]", transform=ax.transAxes, ha="left", va="bottom",
+            fontsize=6.5, color=INK2)
+    handles = [Line2D([], [], marker="o", ls="none", mfc="white", mec=INK, mew=1.3, ms=5.5, label="smaller model"),
+               Line2D([], [], marker="o", ls="none", mfc=INK, mec="white", ms=5.5, label="larger model"),
+               Line2D([], [], color="#a3a29e", lw=1.5, label="not significant (Holm, α = 0.05)")]
+    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.09), ncol=3, fontsize=6.5)
+    fig.tight_layout()
+    fig.savefig(os.path.join(out, "paper_fig_pairs.png"), bbox_inches="tight")
+    plt.close(fig)
+
+
 def _md_table(df, cols, fmt):
     lines = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
     for _, r in df.iterrows():
@@ -385,7 +533,9 @@ def _md_table(df, cols, fmt):
     return "\n".join(lines)
 
 
-def write_report(results: dict, head: dict, out_dir: str):
+def write_report(results: dict, head: dict, out_dir: str, label_models=None, figure_exclude=()):
+    """label_models: model ids labelled in the paper figures (default: every model).
+    figure_exclude: model ids left out of the paper figures (they stay in the CSVs and full figures)."""
     os.makedirs(out_dir, exist_ok=True)
     for name, df in results.items():
         df.to_csv(os.path.join(out_dir, f"{name}.csv"), index=False)
@@ -397,6 +547,13 @@ def write_report(results: dict, head: dict, out_dir: str):
     fig_domains(mm, fits, out_dir)
     fig_mu(mu, out_dir)
     fig_efficiency(mm, out_dir)
+
+    pm = mm[~mm.model_id.isin(set(figure_exclude or ()))]
+    lab = set(label_models) if label_models else set(pm.model_id)
+    paper_fig_scaling(pm, fits, out_dir, lab)
+    paper_fig_domains(pm, fits, out_dir)
+    paper_fig_compute(pm, out_dir, lab)
+    paper_fig_pairs(results.get("pairs"), out_dir)
 
     pct = lambda v: f"{100 * v:.1f}"
     num = lambda v: f"{v:.3g}" if isinstance(v, (int, float, np.number)) else str(v)
@@ -435,6 +592,19 @@ def write_report(results: dict, head: dict, out_dir: str):
         md += [_md_table(f, [c for c in ["ladder", "n_points", "loglin_aic", "sat_aic", "delta_aic", "delta_aicc",
                                      "frac_boot_favour_saturating", "sat_A_max", "sat_alpha", "N90_b",
                                      "N90_lo", "N90_hi"] if c in f], {c: num for c in f.columns})]
+    pr = results.get("pairs")
+    if pr is not None and len(pr):
+        pr = pr.copy()
+        pr["ci"] = pr.apply(lambda r: f"[{r.diff_lo:.1f}, {r.diff_hi:.1f}]", axis=1)
+        md += ["", "## Size-inversion pairs (larger − smaller, all items; exact McNemar, Holm-corrected)", "",
+               _md_table(pr.sort_values("diff_points"),
+                         ["smaller", "params_smaller", "larger", "params_larger", "acc_smaller", "acc_larger",
+                          "diff_points", "ci", "p_holm", "significant"],
+                         {"acc_smaller": pct, "acc_larger": pct, "diff_points": lambda v: f"{v:+.1f}",
+                          "p_holm": lambda v: f"{v:.3g}", "params_smaller": lambda v: f"{v:g}",
+                          "params_larger": lambda v: f"{v:g}"})]
+    md += ["", "Paper figures: paper_fig_scaling.png, paper_fig_domains.png, paper_fig_compute.png, "
+           "paper_fig_pairs.png, fig_marginal_utility.png."]
     md += ["", "Per-domain and per-tier results are in the CSV files next to this summary "
            "(column `subset`). Figures: fig_scaling.png, fig_domains.png, fig_marginal_utility.png, fig_efficiency.png.", ""]
     with open(os.path.join(out_dir, "summary.md"), "w") as fh:

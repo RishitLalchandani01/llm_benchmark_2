@@ -114,7 +114,7 @@ def _ci(boot, alpha):
 
 
 def analyze(scores: pd.DataFrame, models, sim: pd.DataFrame = None, n_boot=10000, alpha=0.05,
-            fit_boot=1000, seed=0, progress=log) -> dict:
+            fit_boot=1000, seed=0, progress=log, size_pairs=None) -> dict:
     specs = {m.id: m for m in models if m.id in set(scores.model_id)}
     mids = list(specs)
     unscored = scores[scores.score.isna()]
@@ -247,7 +247,38 @@ def analyze(scores: pd.DataFrame, models, sim: pd.DataFrame = None, n_boot=10000
                 "residual_vs_saturating_points": 100 * (A[col[m]] - pred_sat),
                 "above_ci_of_prediction": bool(lo[col[m]] > pred_sat)})
 
-    return {k: pd.DataFrame(v) for k, v in res.items()}
+    out = {k: pd.DataFrame(v) for k, v in res.items()}
+    if size_pairs:
+        out["pairs"] = pair_tests(S.loc[complete], C.loc[complete], specs, size_pairs, n_boot, alpha, seed)
+    return out
+
+
+def pair_tests(S, C, specs, pairs, n_boot=10000, alpha=0.05, seed=0) -> pd.DataFrame:
+    """Size-inversion tests (Sec. III-F): for each pre-specified (smaller, larger) pair, the accuracy
+    difference larger - smaller with a paired item-bootstrap CI, the exact McNemar test on binary
+    correctness, and Holm correction across all pairs. Uses the full item set ("all")."""
+    rng = np.random.default_rng(seed)
+    Q = len(S)
+    bi = rng.integers(0, Q, size=(n_boot, Q))
+    rows = []
+    for small, large in pairs:
+        if small not in S or large not in S:
+            log(f"[analyze] pair {small} vs {large} skipped: model not scored")
+            continue
+        d = (S[large] - S[small]).to_numpy()
+        lo, hi = _ci(d[bi].mean(axis=1), alpha)
+        xb, xc, p = mcnemar(C[large].to_numpy(), C[small].to_numpy())
+        rows.append({"smaller": small, "larger": large,
+                     "params_smaller": specs[small].params_b, "params_larger": specs[large].params_b,
+                     "same_family": specs[small].family == specs[large].family,
+                     "acc_smaller": S[small].mean(), "acc_larger": S[large].mean(),
+                     "diff_points": 100 * d.mean(), "diff_lo": 100 * lo, "diff_hi": 100 * hi,
+                     "larger_only_correct": xb, "smaller_only_correct": xc, "p": p})
+    df = pd.DataFrame(rows)
+    if len(df):
+        df["p_holm"] = holm(df.p.to_numpy())
+        df["significant"] = df.p_holm < alpha
+    return df
 
 
 def headline(results: dict, models, mid_model: str = None) -> dict:
