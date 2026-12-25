@@ -1,0 +1,306 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 690" width="920" height="690" font-family="Helvetica, Arial, -apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, sans-serif">
+  
+  <rect width="920" height="690" fill="#ffffff" />
+
+  <style>
+    .section-header {
+      font-size: 13px;
+      font-weight: 700;
+      fill: #111111;
+      text-anchor: end;
+    }
+    .model-label {
+      font-size: 12px;
+      fill: #444444;
+      text-anchor: end;
+    }
+    .vs-label {
+      font-size: 12px;
+      fill: #555555;
+    }
+    .ci-sig {
+      font-size: 12px;
+      font-weight: 700;
+      fill: #111111;
+      text-anchor: start;
+    }
+    .ci-ns {
+      font-size: 12px;
+      font-weight: 400;
+      fill: #666666;
+      text-anchor: start;
+    }
+    .axis-label {
+      font-size: 13px;
+      fill: #333333;
+      text-anchor: middle;
+    }
+    .axis-title {
+      font-size: 13px;
+      font-weight: 500;
+      fill: #222222;
+      text-anchor: middle;
+    }
+    .header-right {
+      font-size: 12px;
+      fill: #555555;
+      text-anchor: start;
+    }
+    .grid-line {
+      stroke: #e2e2e2;
+      stroke-width: 1;
+    }
+    .line-sig {
+      stroke: #111111;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+    }
+    .line-ns {
+      stroke: #888888;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+    .dot-small-sig {
+      fill: #ffffff;
+      stroke: #111111;
+      stroke-width: 2.2;
+    }
+    .dot-large-sig {
+      fill: #111111;
+    }
+    .dot-small-ns {
+      fill: #ffffff;
+      stroke: #888888;
+      stroke-width: 2;
+    }
+    .dot-large-ns {
+      fill: #888888;
+    }
+    .legend-text {
+      font-size: 12px;
+      fill: #222222;
+    }
+  </style>
+
+  
+  <text x="735" y="25" class="header-right">Larger − smaller,</text>
+  <text x="735" y="40" class="header-right">points [95% CI]</text>
+
+  
+  <g id="grid">
+    <line x1="340" y1="50" x2="340" y2="590" class="grid-line" />
+    <line x1="416" y1="50" x2="416" y2="590" class="grid-line" />
+    <line x1="492" y1="50" x2="492" y2="590" class="grid-line" />
+    <line x1="568" y1="50" x2="568" y2="590" class="grid-line" />
+    <line x1="644" y1="50" x2="644" y2="590" class="grid-line" />
+    <line x1="720" y1="50" x2="720" y2="590" class="grid-line" />
+  </g>
+
+  
+  <g id="x-axis">
+    <line x1="340" y1="590" x2="720" y2="590" stroke="#333333" stroke-width="1.2" />
+    
+    <line x1="340" y1="590" x2="340" y2="596" stroke="#333333" stroke-width="1.2" />
+    <line x1="416" y1="590" x2="416" y2="596" stroke="#333333" stroke-width="1.2" />
+    <line x1="492" y1="590" x2="492" y2="596" stroke="#333333" stroke-width="1.2" />
+    <line x1="568" y1="590" x2="568" y2="596" stroke="#333333" stroke-width="1.2" />
+    <line x1="644" y1="590" x2="644" y2="596" stroke="#333333" stroke-width="1.2" />
+    <line x1="720" y1="590" x2="720" y2="596" stroke="#333333" stroke-width="1.2" />
+    
+    <text x="340" y="614" class="axis-label">0</text>
+    <text x="416" y="614" class="axis-label">20</text>
+    <text x="492" y="614" class="axis-label">40</text>
+    <text x="568" y="614" class="axis-label">60</text>
+    <text x="644" y="614" class="axis-label">80</text>
+    <text x="720" y="614" class="axis-label">100</text>
+    <text x="530" y="638" class="axis-title">Accuracy (%)</text>
+  </g>
+
+  
+  <text x="328" y="68" class="section-header">Larger model worse</text>
+
+  
+  <g transform="translate(0, 92)">
+    <text x="328" y="4" class="model-label">qwen2.5-3b (3.09B) <tspan fill="#777">vs</tspan> llama2-13b (13B)</text>
+    <line x1="428.9" y1="0" x2="513.3" y2="0" class="line-sig" />
+    <circle cx="428.9" cy="0" r="4.5" class="dot-large-sig" />
+    <circle cx="513.3" cy="0" r="5" class="dot-small-sig" />
+    <text x="735" y="4" class="ci-sig">−22.2 [−27.8, −16.8]</text>
+  </g>
+
+  
+  <g transform="translate(0, 117)">
+    <text x="328" y="4" class="model-label">qwen2.5-3b (3.09B) <tspan fill="#777">vs</tspan> codellama-13b (13B)</text>
+    <line x1="435.0" y1="0" x2="513.3" y2="0" class="line-sig" />
+    <circle cx="435.0" cy="0" r="4.5" class="dot-large-sig" />
+    <circle cx="513.3" cy="0" r="5" class="dot-small-sig" />
+    <text x="735" y="4" class="ci-sig">−20.6 [−26.5, −14.8]</text>
+  </g>
+
+  
+  <g transform="translate(0, 142)">
+    <text x="328" y="4" class="model-label">phi4-mini (3.84B) <tspan fill="#777">vs</tspan> llama2-13b (13B)</text>
+    <line x1="428.9" y1="0" x2="500.4" y2="0" class="line-sig" />
+    <circle cx="428.9" cy="0" r="4.5" class="dot-large-sig" />
+    <circle cx="500.4" cy="0" r="5" class="dot-small-sig" />
+    <text x="735" y="4" class="ci-sig">−18.8 [−24.2, −13.6]</text>
+  </g>
+
+  
+  <g transform="translate(0, 167)">
+    <text x="328" y="4" class="model-label">qwen2.5-3b (3.09B) <tspan fill="#777">vs</tspan> mistral-7b (7.25B)</text>
+    <line x1="445.6" y1="0" x2="513.3" y2="0" class="line-sig" />
+    <circle cx="445.6" cy="0" r="4.5" class="dot-large-sig" />
+    <circle cx="513.3" cy="0" r="5" class="dot-small-sig" />
+    <text x="735" y="4" class="ci-sig">−17.8 [−24.3, −11.2]</text>
+  </g>
+
+  
+  <g transform="translate(0, 192)">
+    <text x="328" y="4" class="model-label">qwen2.5-3b (3.09B) <tspan fill="#777">vs</tspan> llama3-8b (8.03B)</text>
+    <line x1="473.8" y1="0" x2="513.3" y2="0" class="line-sig" />
+    <circle cx="473.8" cy="0" r="4.5" class="dot-large-sig" />
+    <circle cx="513.3" cy="0" r="5" class="dot-small-sig" />
+    <text x="735" y="4" class="ci-sig">−10.4 [−15.6, −5.3]</text>
+  </g>
+
+  
+  <g transform="translate(0, 217)">
+    <text x="328" y="4" class="model-label">gemma3-4b (4.3B) <tspan fill="#777">vs</tspan> gemma2-9b (9.24B)</text>
+    <line x1="503.8" y1="0" x2="532.7" y2="0" class="line-sig" />
+    <circle cx="503.8" cy="0" r="4.5" class="dot-large-sig" />
+    <circle cx="532.7" cy="0" r="5" class="dot-small-sig" />
+    <text x="735" y="4" class="ci-sig">−7.6 [−11.6, −3.8]</text>
+  </g>
+
+  
+  <text x="328" y="247" class="section-header">No significant difference</text>
+
+  
+  <g transform="translate(0, 270)">
+    <text x="328" y="4" class="model-label">qwen2.5-3b (3.09B) <tspan fill="#777">vs</tspan> gemma2-9b (9.24B)</text>
+    <line x1="503.8" y1="0" x2="513.3" y2="0" class="line-ns" />
+    <circle cx="503.8" cy="0" r="4.5" class="dot-large-ns" />
+    <circle cx="513.3" cy="0" r="5" class="dot-small-ns" />
+    <text x="735" y="4" class="ci-ns">−2.5 [−7.4, +2.3]</text>
+  </g>
+
+  
+  <g transform="translate(0, 295)">
+    <text x="328" y="4" class="model-label">gemma3-4b (4.3B) <tspan fill="#777">vs</tspan> phi3-medium (14B)</text>
+    <line x1="523.9" y1="0" x2="532.7" y2="0" class="line-ns" />
+    <circle cx="523.9" cy="0" r="4.5" class="dot-large-ns" />
+    <circle cx="532.7" cy="0" r="5" class="dot-small-ns" />
+    <text x="735" y="4" class="ci-ns">−2.3 [−6.2, +1.5]</text>
+  </g>
+
+  
+  <g transform="translate(0, 320)">
+    <text x="328" y="4" class="model-label">qwen2.5-14b (14.7B) <tspan fill="#777">vs</tspan> mistral3-nemo-24b (23.6B)</text>
+    <line x1="616.6" y1="0" x2="618.9" y2="0" class="line-ns" />
+    <circle cx="618.9" cy="0" r="5" class="dot-small-ns" />
+    <circle cx="616.6" cy="0" r="4.5" class="dot-large-ns" />
+    <text x="735" y="4" class="ci-ns">−0.6 [−4.4, +3.3]</text>
+  </g>
+
+  
+  <g transform="translate(0, 345)">
+    <text x="328" y="4" class="model-label">llama2-7b (6.74B) <tspan fill="#777">vs</tspan> llama2-13b (13B)</text>
+    <line x1="424.4" y1="0" x2="428.9" y2="0" class="line-ns" />
+    <circle cx="424.4" cy="0" r="5" class="dot-small-ns" />
+    <circle cx="428.9" cy="0" r="4.5" class="dot-large-ns" />
+    <text x="735" y="4" class="ci-ns">+1.2 [−2.8, +5.2]</text>
+  </g>
+
+  
+  <g transform="translate(0, 370)">
+    <text x="328" y="4" class="model-label">codellama-7b (6.74B) <tspan fill="#777">vs</tspan> codellama-13b (13B)</text>
+    <line x1="425.9" y1="0" x2="435.0" y2="0" class="line-ns" />
+    <circle cx="425.9" cy="0" r="5" class="dot-small-ns" />
+    <circle cx="435.0" cy="0" r="4.5" class="dot-large-ns" />
+    <text x="735" y="4" class="ci-ns">+2.4 [−1.2, +6.0]</text>
+  </g>
+
+  
+  <g transform="translate(0, 395)">
+    <text x="328" y="4" class="model-label">qwen2.5-3b (3.09B) <tspan fill="#777">vs</tspan> phi3-medium (14B)</text>
+    <line x1="513.3" y1="0" x2="523.9" y2="0" class="line-ns" />
+    <circle cx="513.3" cy="0" r="5" class="dot-small-ns" />
+    <circle cx="523.9" cy="0" r="4.5" class="dot-large-ns" />
+    <text x="735" y="4" class="ci-ns">+2.8 [−2.0, +7.5]</text>
+  </g>
+
+  
+  <g transform="translate(0, 420)">
+    <text x="328" y="4" class="model-label">phi4-14b (14.7B) <tspan fill="#777">vs</tspan> mistral3-nemo-24b (23.6B)</text>
+    <line x1="601.8" y1="0" x2="616.6" y2="0" class="line-ns" />
+    <circle cx="601.8" cy="0" r="5" class="dot-small-ns" />
+    <circle cx="616.6" cy="0" r="4.5" class="dot-large-ns" />
+    <text x="735" y="4" class="ci-ns">+3.9 [−0.1, +7.8]</text>
+  </g>
+
+  
+  <g transform="translate(0, 445)">
+    <text x="328" y="4" class="model-label">phi3-mini (3.82B) <tspan fill="#777">vs</tspan> phi3-medium (14B)</text>
+    <line x1="506.4" y1="0" x2="523.9" y2="0" class="line-ns" />
+    <circle cx="506.4" cy="0" r="5" class="dot-small-ns" />
+    <circle cx="523.9" cy="0" r="4.5" class="dot-large-ns" />
+    <text x="735" y="4" class="ci-ns">+4.6 [+0.4, +8.8]</text>
+  </g>
+
+  
+  <g transform="translate(0, 470)">
+    <text x="328" y="4" class="model-label">llama3.2-3b (3.21B) <tspan fill="#777">vs</tspan> llama3.1-8b (8.03B)</text>
+    <line x1="495.0" y1="0" x2="527.0" y2="0" class="line-ns" />
+    <circle cx="495.0" cy="0" r="5" class="dot-small-ns" />
+    <circle cx="527.0" cy="0" r="4.5" class="dot-large-ns" />
+    <text x="735" y="4" class="ci-ns">+8.4 [+4.6, +12.3]</text>
+  </g>
+
+  
+  <text x="328" y="497" class="section-header">Larger model better</text>
+
+  
+  <g transform="translate(0, 520)">
+    <text x="328" y="4" class="model-label">gemma3-4b (4.3B) <tspan fill="#777">vs</tspan> gemma3-12b (12.2B)</text>
+    <line x1="532.7" y1="0" x2="550.1" y2="0" class="line-sig" />
+    <circle cx="532.7" cy="0" r="5" class="dot-small-sig" />
+    <circle cx="550.1" cy="0" r="4.5" class="dot-large-sig" />
+    <text x="735" y="4" class="ci-sig">+4.6 [+0.5, +8.9]</text>
+  </g>
+
+  
+  <g transform="translate(0, 545)">
+    <text x="328" y="4" class="model-label">qwen2.5-coder-7b (7.61B) <tspan fill="#777">vs</tspan> qwen2.5-coder-14b (14.7B)</text>
+    <line x1="518.6" y1="0" x2="563.4" y2="0" class="line-sig" />
+    <circle cx="518.6" cy="0" r="5" class="dot-small-sig" />
+    <circle cx="563.4" cy="0" r="4.5" class="dot-large-sig" />
+    <text x="735" y="4" class="ci-sig">+11.8 [+8.1, +15.7]</text>
+  </g>
+
+  
+  <g transform="translate(0, 570)">
+    <text x="328" y="4" class="model-label">gemma2-2b (2.61B) <tspan fill="#777">vs</tspan> gemma2-9b (9.24B)</text>
+    <line x1="455.1" y1="0" x2="503.8" y2="0" class="line-sig" />
+    <circle cx="455.1" cy="0" r="5" class="dot-small-sig" />
+    <circle cx="503.8" cy="0" r="4.5" class="dot-large-sig" />
+    <text x="735" y="4" class="ci-sig">+12.8 [+8.6, +17.1]</text>
+  </g>
+
+  
+  <g transform="translate(0, 585)">
+    
+  </g>
+
+  
+  <g id="legend" transform="translate(300, 665)">
+    <circle cx="10" cy="-4" r="5" class="dot-small-sig" />
+    <text x="24" y="0" class="legend-text">smaller model</text>
+
+    <circle cx="130" cy="-4" r="4.5" class="dot-large-sig" />
+    <text x="144" y="0" class="legend-text">larger model</text>
+
+    <line x1="242" y1="-4" x2="268" y2="-4" class="line-ns" />
+    <text x="276" y="0" class="legend-text">not significant (Holm, α = 0.05)</text>
+  </g>
+</svg>

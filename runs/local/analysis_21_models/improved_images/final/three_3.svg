@@ -1,0 +1,320 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <rect width="900" height="1200" fill="#ffffff" />
+
+  
+  <text x="18" y="32" font-size="25" fill="#111111" font-weight="400">Accuracy vs model size by domain (greedy run; bars: 95% CI)</text>
+  <text x="18" y="61" font-size="24" fill="#111111" font-weight="400">Domain: Code generation</text>
+
+  
+  <g font-size="16" fill="#111111">
+    
+    <circle cx="150" cy="92" r="6" fill="#2b5c8f" />
+    <text x="172" y="97">primary ladder</text>
+
+    <rect x="342" y="86" width="12" height="12" fill="#f07152" />
+    <text x="370" y="97">secondary ladder</text>
+
+    <polygon points="540,84 548,92 540,100 532,92" fill="#1d8f86" />
+    <text x="562" y="97">compact comparators</text>
+
+    
+    <line x1="133" y1="114" x2="165" y2="114" stroke="#0f3c6e" stroke-width="2.2" />
+    <text x="172" y="119">saturating power-law fit</text>
+
+    <line x1="333" y1="114" x2="365" y2="114" stroke="#4d7ea8" stroke-width="1.8" stroke-dasharray="6,4" />
+    <text x="370" y="119">log-linear fit</text>
+
+    <line x1="540" y1="106" x2="540" y2="123" stroke="#111111" stroke-width="1.5" />
+    <text x="562" y="119">95% CI</text>
+  </g>
+
+  
+
+  
+  <g stroke="#e0e0e0" stroke-width="1">
+    
+    <line x1="72" y1="188" x2="878" y2="188" /> 
+    <line x1="72" y1="368" x2="878" y2="368" /> 
+    <line x1="72" y1="548" x2="878" y2="548" /> 
+    <line x1="72" y1="728" x2="878" y2="728" /> 
+    <line x1="72" y1="908" x2="878" y2="908" /> 
+    <line x1="72" y1="1088" x2="878" y2="1088" /> 
+
+    
+    <line x1="128" y1="142" x2="128" y2="1140" /> 
+    <line x1="210" y1="142" x2="210" y2="1140" /> 
+    <line x1="320" y1="142" x2="320" y2="1140" /> 
+    <line x1="429" y1="142" x2="429" y2="1140" /> 
+    <line x1="494" y1="142" x2="494" y2="1140" /> 
+    <line x1="575" y1="142" x2="575" y2="1140" /> 
+    <line x1="629" y1="142" x2="629" y2="1140" /> 
+    <line x1="685" y1="142" x2="685" y2="1140" /> 
+    <line x1="750" y1="142" x2="750" y2="1140" /> 
+    <line x1="796" y1="142" x2="796" y2="1140" /> 
+    <line x1="861" y1="142" x2="861" y2="1140" /> 
+  </g>
+
+  
+  <line x1="72" y1="142" x2="72" y2="1140" stroke="#111111" stroke-width="1.3" />
+  <line x1="72" y1="1140" x2="878" y2="1140" stroke="#111111" stroke-width="1.3" />
+
+  
+  <g font-size="14" fill="#111111" text-anchor="end">
+    <line x1="66" y1="188" x2="72" y2="188" stroke="#111111" stroke-width="1.2" />
+    <text x="61" y="193">100</text>
+    <line x1="66" y1="368" x2="72" y2="368" stroke="#111111" stroke-width="1.2" />
+    <text x="61" y="373">80</text>
+    <line x1="66" y1="548" x2="72" y2="548" stroke="#111111" stroke-width="1.2" />
+    <text x="61" y="553">60</text>
+    <line x1="66" y1="728" x2="72" y2="728" stroke="#111111" stroke-width="1.2" />
+    <text x="61" y="733">40</text>
+    <line x1="66" y1="908" x2="72" y2="908" stroke="#111111" stroke-width="1.2" />
+    <text x="61" y="913">20</text>
+    <line x1="66" y1="1088" x2="72" y2="1088" stroke="#111111" stroke-width="1.2" />
+    <text x="61" y="1093">0</text>
+  </g>
+  <text x="20" y="641" font-size="16" fill="#111111" text-anchor="middle" transform="rotate(-90 20 641)">Accuracy (%)</text>
+
+  
+  <g font-size="14" fill="#111111" text-anchor="middle">
+    <line x1="128" y1="1140" x2="128" y2="1146" stroke="#111111" stroke-width="1.2" />
+    <text x="128" y="1161">0.3B</text>
+    <line x1="210" y1="1140" x2="210" y2="1146" stroke="#111111" stroke-width="1.2" />
+    <text x="210" y="1161">0.5B</text>
+    <line x1="320" y1="1140" x2="320" y2="1146" stroke="#111111" stroke-width="1.2" />
+    <text x="320" y="1161">1B</text>
+    <line x1="429" y1="1140" x2="429" y2="1146" stroke="#111111" stroke-width="1.2" />
+    <text x="429" y="1161">2B</text>
+    <line x1="494" y1="1140" x2="494" y2="1146" stroke="#111111" stroke-width="1.2" />
+    <text x="494" y="1161">3B</text>
+    <line x1="575" y1="1140" x2="575" y2="1146" stroke="#111111" stroke-width="1.2" />
+    <text x="575" y="1161">5B</text>
+    <line x1="629" y1="1140" x2="629" y2="1146" stroke="#111111" stroke-width="1.2" />
+    <text x="629" y="1161">7B</text>
+    <line x1="685" y1="1140" x2="685" y2="1146" stroke="#111111" stroke-width="1.2" />
+    <text x="685" y="1161">10B</text>
+    <line x1="750" y1="1140" x2="750" y2="1146" stroke="#111111" stroke-width="1.2" />
+    <text x="750" y="1161">15B</text>
+    <line x1="796" y1="1140" x2="796" y2="1146" stroke="#111111" stroke-width="1.2" />
+    <text x="796" y="1161">20B</text>
+    <line x1="861" y1="1140" x2="861" y2="1146" stroke="#111111" stroke-width="1.2" />
+    <text x="861" y="1161">30B</text>
+  </g>
+  <text x="475" y="1183" font-size="16" fill="#111111" text-anchor="middle">Model size (billions of parameters, log scale)</text>
+
+  
+  
+  <path d="M 304,1088 Q 390,940 494,820 Q 590,715 750,610" fill="none" stroke="#0f3c6e" stroke-width="2.2" />
+  
+  <line x1="292" y1="1088" x2="824" y2="442" stroke="#4d7ea8" stroke-width="1.8" stroke-dasharray="7,4" />
+
+  
+  <g stroke-width="1" fill="none">
+    
+    <line x1="564" y1="1008" x2="505" y2="1074" stroke="#1d8f86" />
+    
+    <line x1="715" y1="922" x2="651" y2="981" stroke="#f07152" />
+  </g>
+
+  
+  
+  <g stroke="#2b5c8f" stroke-width="1.5" fill="#2b5c8f">
+    
+    <circle cx="210" cy="1088" r="5" stroke="none" />
+
+    
+    <circle cx="320" cy="1088" r="5" stroke="none" />
+
+    
+    <circle cx="356" cy="1088" r="5" stroke="none" />
+
+    
+    <line x1="387" y1="1038" x2="387" y2="1078" /><line x1="383" y1="1038" x2="391" y2="1038" /><line x1="383" y1="1078" x2="391" y2="1078" />
+    <circle cx="387" cy="1056" r="5" stroke="none" />
+
+    
+    <line x1="500" y1="846" x2="500" y2="985" /><line x1="496" y1="846" x2="504" y2="846" /><line x1="496" y1="985" x2="504" y2="985" />
+    <circle cx="500" cy="917" r="5" stroke="none" />
+
+    
+    <line x1="529" y1="686" x2="529" y2="818" /><line x1="525" y1="686" x2="533" y2="686" /><line x1="525" y1="818" x2="533" y2="818" />
+    <circle cx="529" cy="757" r="5" stroke="none" />
+
+    
+    <line x1="629" y1="470" x2="629" y2="594" /><line x1="625" y1="470" x2="633" y2="470" /><line x1="625" y1="594" x2="633" y2="594" />
+    <circle cx="629" cy="532" r="5" stroke="none" />
+
+    
+    <line x1="644" y1="736" x2="644" y2="935" /><line x1="640" y1="736" x2="648" y2="736" /><line x1="640" y1="935" x2="648" y2="935" />
+    <circle cx="644" cy="836" r="5" stroke="none" />
+
+    
+    <line x1="679" y1="836" x2="679" y2="915" /><line x1="675" y1="836" x2="683" y2="836" /><line x1="675" y1="915" x2="683" y2="915" />
+    <circle cx="679" cy="866" r="5" stroke="none" />
+
+    
+    <line x1="720" y1="264" x2="720" y2="380" /><line x1="716" y1="264" x2="724" y2="264" /><line x1="716" y1="380" x2="724" y2="380" />
+    <circle cx="720" cy="322" r="5" stroke="none" />
+
+    
+    <line x1="750" y1="200" x2="750" y2="258" /><line x1="746" y1="200" x2="754" y2="200" /><line x1="746" y1="258" x2="754" y2="258" />
+    <circle cx="750" cy="228" r="5" stroke="none" />
+
+    
+    <line x1="750" y1="438" x2="750" y2="665" /><line x1="746" y1="438" x2="754" y2="438" /><line x1="746" y1="665" x2="754" y2="665" />
+    <circle cx="750" cy="548" r="5" stroke="none" />
+  </g>
+
+  
+  <g stroke="#f07152" stroke-width="1.5" fill="#f07152">
+    
+    <line x1="651" y1="904" x2="651" y2="1050" /><line x1="647" y1="904" x2="655" y2="904" /><line x1="647" y1="1050" x2="655" y2="1050" />
+    <rect x="646" y="976" width="10" height="10" stroke="none" />
+  </g>
+
+  
+  <g stroke="#1d8f86" stroke-width="1.5" fill="#1d8f86">
+    
+    <polygon points="109,1080 116,1088 109,1096 102,1088" stroke="none" />
+
+    
+    <line x1="320" y1="1040" x2="320" y2="1078" /><line x1="316" y1="1040" x2="324" y2="1040" /><line x1="316" y1="1078" x2="324" y2="1078" />
+    <polygon points="320,1051 327,1059 320,1067 313,1059" stroke="none" />
+
+    
+    <line x1="320" y1="530" x2="320" y2="768" /><line x1="316" y1="530" x2="324" y2="530" /><line x1="316" y1="768" x2="324" y2="768" />
+    <polygon points="320,641 327,649 320,657 313,649" stroke="none" />
+
+    
+    <circle cx="496" cy="1088" r="5" fill="#1d8f86" stroke="none" />
+
+    
+    <polygon points="505,1068 511,1074 505,1080 499,1074" stroke="none" />
+
+    
+    <circle cx="622" cy="1088" r="5" fill="#1d8f86" stroke="none" />
+
+    
+    <line x1="622" y1="1038" x2="622" y2="1078" /><line x1="618" y1="1038" x2="626" y2="1038" /><line x1="618" y1="1078" x2="626" y2="1078" />
+    <circle cx="622" cy="1070" r="5" fill="#1d8f86" stroke="none" />
+
+    
+    <line x1="644" y1="900" x2="644" y2="1070" /><line x1="640" y1="900" x2="648" y2="900" /><line x1="640" y1="1070" x2="648" y2="1070" />
+    <circle cx="644" cy="935" r="5" fill="#1d8f86" stroke="none" />
+
+    
+    <line x1="636" y1="980" x2="636" y2="1055" /><line x1="632" y1="980" x2="640" y2="980" /><line x1="632" y1="1055" x2="640" y2="1055" />
+    <circle cx="636" cy="1018" r="5" fill="#1d8f86" stroke="none" />
+
+    
+    <line x1="673" y1="948" x2="673" y2="1052" /><line x1="669" y1="948" x2="677" y2="948" /><line x1="669" y1="1052" x2="677" y2="1052" />
+    <circle cx="673" cy="1000" r="5" fill="#1d8f86" stroke="none" />
+
+    
+    <line x1="720" y1="928" x2="720" y2="980" /><line x1="716" y1="928" x2="724" y2="928" /><line x1="716" y1="980" x2="724" y2="980" />
+    <circle cx="720" cy="954" r="5" fill="#1d8f86" stroke="none" />
+
+    
+    <circle cx="729" cy="1088" r="5" fill="#1d8f86" stroke="none" />
+
+    
+    <line x1="824" y1="312" x2="824" y2="492" /><line x1="820" y1="312" x2="828" y2="312" /><line x1="820" y1="492" x2="828" y2="492" />
+    <circle cx="824" cy="402" r="5" fill="#1d8f86" stroke="none" />
+  </g>
+
+  
+  <g font-size="14.5">
+    
+    <g fill="#167870">
+      <text x="148" y="1112" text-anchor="middle" font-weight="700">gemma3-370m</text>
+      <text x="148" y="1129" text-anchor="middle">0.27B • 0.1%</text>
+
+      <text x="307" y="1032" text-anchor="end" font-weight="700">gemma3-1b</text>
+      <text x="307" y="1049" text-anchor="end">1B • 3.1%</text>
+
+      <text x="307" y="647" text-anchor="end" font-weight="700">gemma3-12b</text>
+      <text x="307" y="664" text-anchor="end">1B • 48.7%</text>
+
+      <text x="484" y="1012" text-anchor="end" font-weight="700">llama3.2-3b</text>
+      <text x="484" y="1029" text-anchor="end">3.21B • 1.3%</text>
+
+      <text x="572" y="1041" text-anchor="middle" font-weight="700">llama2-7b</text>
+      <text x="572" y="1058" text-anchor="middle">6.74B • 2.6%</text>
+
+      <text x="670" y="1112" text-anchor="middle" font-weight="700">codellama-7b</text>
+      <text x="670" y="1129" text-anchor="middle">6.74B • 0.0%</text>
+
+      <text x="615" y="986" text-anchor="end" font-weight="700">mistral-7b</text>
+      <text x="615" y="1003" text-anchor="end">8.03B • 11.9%</text>
+
+      <text x="628" y="932" text-anchor="end" font-weight="700">llama3.13b</text>
+      <text x="628" y="949" text-anchor="end">8.03B • 11.9%</text>
+
+      <text x="687" y="998" font-weight="700">mistral-7b</text>
+      <text x="687" y="1015">7.25B • 14.0%</text>
+
+      <text x="681" y="1038" font-weight="700">gemma2-8b</text>
+      <text x="681" y="1055">9.24B • 9.7%</text>
+
+      <text x="741" y="1084" font-weight="700">codellama-13b</text>
+      <text x="741" y="1101">13B • 0.0%</text>
+
+      <text x="812" y="400" text-anchor="end" font-weight="700">mistral3-nemo-24b</text>
+      <text x="812" y="417" text-anchor="end">23.6B • 76.1%</text>
+    </g>
+
+    
+    <g fill="#1f4e79">
+      <text x="148" y="1050" text-anchor="middle" font-weight="700">qwen2.5-0.5b</text>
+      <text x="148" y="1067" text-anchor="middle">0.49B • 0.3%</text>
+
+      <text x="292" y="1112" text-anchor="middle" font-weight="700">llama3.2-1b</text>
+      <text x="292" y="1129" text-anchor="middle">1.24B • 0.0%</text>
+
+      <text x="398" y="1057" font-weight="700">phi1-</text>
+      <text x="398" y="1074" font-weight="700">mini</text>
+
+      <text x="412" y="1112" text-anchor="middle" font-weight="700">qwen2.5-coder-1.5b</text>
+      <text x="412" y="1129" text-anchor="middle">1.54B • 0.0%</text>
+
+      <text x="466" y="974" text-anchor="middle" font-weight="700">phi3-mini</text>
+      <text x="466" y="991" text-anchor="middle">3.82B • 14.0%</text>
+
+      <text x="484" y="910" text-anchor="end" font-weight="700">qwen2.5-3b</text>
+      <text x="484" y="927" text-anchor="end">3.09B • 19.0%</text>
+
+      <text x="515" y="753" text-anchor="end" font-weight="700">qwen2.5-coder-3b</text>
+      <text x="515" y="770" text-anchor="end">3.09B • 36.7%</text>
+
+      <text x="615" y="523" text-anchor="end" font-weight="700">qwen2.5-coder-7b</text>
+      <text x="615" y="540" text-anchor="end">7.61B • 61.7%</text>
+
+      <text x="738" y="218" text-anchor="end" font-weight="700">qwen2.5-14b</text>
+      <text x="738" y="235" text-anchor="end">14.7B • 95.5%</text>
+
+      <text x="708" y="315" text-anchor="end" font-weight="700">mistral-nemo-12b</text>
+      <text x="708" y="332" text-anchor="end">12.2B • 84.4%</text>
+
+      <text x="764" y="541" font-weight="700">phi4-14b</text>
+      <text x="764" y="558">14.7B • 59.8%</text>
+
+      <text x="738" y="790" text-anchor="middle" font-weight="700">qwen2.5-coder-34b</text>
+      <text x="738" y="807" text-anchor="middle">7.61B • 36.7%</text>
+
+      <text x="631" y="832" text-anchor="end" font-weight="700">llama2-13b</text>
+      <text x="631" y="849" text-anchor="end">13B • 24.7%</text>
+
+      <text x="692" y="860" font-weight="700">qwen2.5-coder-14b</text>
+      <text x="692" y="877">14.7B • 24.7%</text>
+
+      <text x="734" y="950" font-weight="700">phi3-medium</text>
+      <text x="734" y="967">14B • 15.0%</text>
+    </g>
+
+    
+    <g fill="#d65a3c">
+      <text x="712" y="896" font-weight="700">llama3.1-8b</text>
+      <text x="712" y="913">8.03B • 11.9%</text>
+    </g>
+  </g>
+</svg>
